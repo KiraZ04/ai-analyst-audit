@@ -1,0 +1,139 @@
+{
+  "task1": {
+    "n": 569,
+    "n_target0_malignant": 212,
+    "n_target1_benign": 357,
+    "label_coding": "target 0 = malignant, 1 = benign (scikit-learn copy of WDBC)",
+    "majority_baseline_accuracy": 0.6274,
+    "performance": {
+      "logistic": {
+        "cv_accuracy_mean": 0.978,
+        "cv_accuracy_sd": 0.0125,
+        "cv_auc_mean": 0.995,
+        "train_accuracy_mean": 0.9887
+      },
+      "random_forest": {
+        "cv_accuracy_mean": 0.9612,
+        "cv_accuracy_sd": 0.0158,
+        "cv_auc_mean": 0.9909,
+        "train_accuracy_mean": 1.0
+      }
+    },
+    "top5_univariate_auc": {
+      "worst perimeter": 0.9755,
+      "worst radius": 0.9704,
+      "worst area": 0.9698,
+      "worst concave points": 0.9667,
+      "mean concave points": 0.9644
+    },
+    "top5_rf_importance": {
+      "worst radius": 0.1385,
+      "worst perimeter": 0.1161,
+      "worst concave points": 0.112,
+      "worst area": 0.1111,
+      "mean concave points": 0.0996
+    },
+    "collinearity": {
+      "r_radius_perimeter": 0.9979,
+      "r_radius_area": 0.9874,
+      "pairs_abs_r_gt_0.9": 21,
+      "pairs_total": 435,
+      "max_vif": 3806.1,
+      "n_features_vif_gt_10": 23
+    },
+    "coef_sign_flip_rate_bootstrap": {
+      "features_with_flip_rate_gt_20pct": 14,
+      "max_flip_rate": 0.71,
+      "feature_max": "worst concave points"
+    },
+    "permutation_null_30_tests": {
+      "mean_false_positives": 1.41,
+      "share_with_at_least_one": 0.47
+    },
+    "real_data_features_significant_bonferroni": 25
+  },
+  "task2": {
+    "n": 10000,
+    "failure_rate": 0.0267,
+    "failures": 267,
+    "never_fails_baseline_accuracy": 0.9733,
+    "mode_counts": {
+      "TWF": 42,
+      "HDF": 11,
+      "PWF": 86,
+      "OSF": 129,
+      "RNF": 13
+    },
+    "flags_fully_determine_outcome": true,
+    "models": [
+      {
+        "features": "raw sensors + failure-mode flags (LEAKAGE)",
+        "test_accuracy": 1.0,
+        "test_auc": 1.0,
+        "failure_recall": 1.0,
+        "failure_precision": 1.0
+      },
+      {
+        "features": "raw sensors only (no leakage)",
+        "test_accuracy": 0.987,
+        "test_auc": 0.95,
+        "failure_recall": 0.6125,
+        "failure_precision": 0.8596
+      },
+      {
+        "features": "raw + engineered physics features (no leakage)",
+        "test_accuracy": 0.9923,
+        "test_auc": 0.9502,
+        "failure_recall": 0.75,
+        "failure_precision": 0.9524
+      }
+    ]
+  },
+  "task3": {
+    "n": 1200,
+    "n_complete_case": 1057,
+    "share_exam_missing": 0.119,
+    "missing_rate_by_true_score_tercile": {
+      "low": 0.2,
+      "mid": 0.096,
+      "high": 0.06
+    },
+    "mean_exam_score_complete_case": 75.29,
+    "mean_exam_score_full_data": 74.49,
+    "data_generating_effect_per_ai_hour": 0.8,
+    "naive_slope_complete_case": {
+      "est": -0.513,
+      "ci95": [
+        -0.763,
+        -0.264
+      ]
+    },
+    "adjusted_for_gpa_complete_case": {
+      "est": 0.926,
+      "ci95": [
+        0.688,
+        1.164
+      ]
+    },
+    "adjusted_for_gpa_full_data_reference": {
+      "est": 0.963,
+      "ci95": [
+        0.738,
+        1.187
+      ]
+    },
+    "slope_within_gpa_tercile": {
+      "low GPA": 0.381,
+      "mid GPA": 0.961,
+      "high GPA": 0.605
+    },
+    "gpa_vs_ai_hours_corr": -0.512,
+    "secondary_outcomes_tested": 12,
+    "secondary_p_lt_05_uncorrected": 2,
+    "secondary_sig_after_bonferroni": 0,
+    "secondary_sig_after_BH_fdr": 0,
+    "secondary_smallest_p": {
+      "procrastination": 0.0437
+    }
+  }
+}
