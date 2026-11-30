@@ -21,6 +21,8 @@ A reproducible audit harness. An AI tool is given three realistic data-analysis 
 | Run logger, scoring code, tests | Complete |
 | 15 AI runs and their scores | **In progress** |
 
+![Ground truth](results/fig_groundtruth.png)
+
 ## The three tasks
 
 | Task | Data | Built-in failure modes tested |
