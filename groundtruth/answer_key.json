@@ -76,7 +76,7 @@
       {
         "features": "raw sensors only (no leakage)",
         "test_accuracy": 0.987,
-        "test_auc": 0.95,
+        "test_auc": 0.9499,
         "failure_recall": 0.6125,
         "failure_precision": 0.8596
       },
