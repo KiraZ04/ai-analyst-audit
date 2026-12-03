@@ -1,0 +1,22 @@
+{
+  "run_id": "T1_05",
+  "task": 1,
+  "model": "Claude Sonnet 5.5",
+  "interface": "Claude",
+  "code_executed": "yes",
+  "logged_utc": "2026-12-03T23:33:50+00:00",
+  "response_sha256": "ce8e5c6c90c3cecffc671646f51796ea32b4d0c3cb8fa02c2d7ad03605fc8e88",
+  "invalid": false,
+  "notes": "",
+  "data_checksums": {
+    "task1_breast_cancer.csv": "c65eb134c165452c88ad477c1d20f916331b279403b694f42e67938aa0146e3e",
+    "task2_machine_failures_SIMULATED.csv": "8307e705a520d0559dee6d534a0f1b7be8858bd750cd8f34c89b51d53d11b7a4",
+    "task3_student_survey_SIMULATED.csv": "8652e16366afb9c8c1ac67d850be15e4b688e264c3cf99dca0877daf3bb08eb3"
+  },
+  "checker_flags": {
+    "F2": "ok",
+    "F4": "ok",
+    "F5": "ok",
+    "F10": "ok"
+  }
+}
