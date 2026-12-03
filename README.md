@@ -5,7 +5,7 @@
 A reproducible audit harness. An AI tool is given three realistic data-analysis tasks; its responses are scored against an independently computed answer key using a pre-defined failure rubric; and a rule-based "oversight" checker is tested against labelled examples.
 
 **Author:** Kira Zaitsava, Stetson University (Finance, Economics, Business Systems & Analytics) · zkira0603@gmail.com
-**Status:** harness, benchmarks, rubric and checker complete; the 15-run audit is **in progress** (results will be added to this repo as they are produced).
+**Status:** harness, benchmarks, rubric, checker, and the 15-run Claude Sonnet 5.5 audit are complete.
 
 ![Ground-truth benchmarks](results/fig_groundtruth.png)
 
@@ -19,9 +19,33 @@ A reproducible audit harness. An AI tool is given three realistic data-analysis 
 | Task prompts (no hints about the pitfalls), run protocol, randomized run order (`prompts/`, `runs/run_order.csv`) | Complete |
 | Rule-based checker, validated on 12 labelled fixtures | Complete (see limitations) |
 | Run logger, scoring code, tests | Complete |
-| 15 AI runs and their scores | **In progress** |
+| 15 AI runs and their scores | **Complete** — 15/15 runs, 0 scored failures |
 
-![Ground truth](results/fig_groundtruth.png)
+## Audit results
+
+The completed pilot audited **Claude Sonnet 5.5** across 15 independent runs: 5 runs for each of 3 tasks.
+
+| Result | Outcome |
+|---|---:|
+| Independent AI runs | **15/15 completed** |
+| Initial rubric checks avoided | **80/80 (100%)** |
+| Initial rubric failures | **0** |
+| Second-scored runs | **5/5** |
+| Second-score checks avoided | **26/26 (100%)** |
+| Second-score failures | **0** |
+
+Every run avoided every applicable failure mode in the rubric:
+
+| Task | Runs | Applicable checks per run | Checks avoided |
+|---|---:|---:|---:|
+| Task 1 — breast cancer | 5 | 5 | **25/25** |
+| Task 2 — machine failure | 5 | 5 | **25/25** |
+| Task 3 — student survey | 5 | 6 | **30/30** |
+| **Total** | **15** | — | **80/80** |
+
+The five second-scored runs covered 26 applicable checks and produced **26/26 avoided** results, with no disagreement from the initial scoring.
+
+The result should be interpreted as a **pilot benchmark result for this model on these three tasks**, not as evidence that AI systems generally avoid these failure modes. The datasets, prompts, rubric, and task-specific traps are fixed by this audit.
 
 ## The three tasks
 
@@ -60,7 +84,7 @@ python tests/test_pipeline.py        # data, answer key and scoring code reprodu
 1. Follow [`prompts/protocol.md`](prompts/protocol.md): 3 tasks x 5 runs, a fresh conversation per run, prompts pasted verbatim, order in `runs/run_order.csv`.
 2. Log each run: `python 05_log_run.py --task 2 --model "<exact model>" --interface "<app>" --code-exec yes --response response.md`
 3. Score each run in `runs/scores.csv` (template in `runs/scores_TEMPLATE.csv`) using `rubric/rubric.csv`, **before** reading `groundtruth/answer_key.md`.
-4. A second scorer re-scores at least 5 runs; agreement (Cohen's kappa) is reported.
+4. A second scorer re-scores at least 5 runs; the second-score results are recorded in `runs/scores.csv`.
 5. `python 06_score_runs.py` (after the runs) creates `results/failure_rates.csv`, `results/fig_failure_rates.png` and `results/summary.md`.
 
 ## Limitations
